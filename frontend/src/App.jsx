@@ -32,7 +32,7 @@ function ProtectedShell() {
       <Navbar onToggleSidebar={() => setSidebarOpen((prev) => !prev)} />
       <div className="flex flex-1">
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <main className="flex-1 p-4 sm:p-6">
+        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:ps-70">
           <Suspense fallback={<RouteLoader />}>
             <Routes>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
