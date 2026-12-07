@@ -1,4 +1,6 @@
-import admin from 'firebase-admin';
+import { initializeApp, getApps, cert } from 'firebase-admin/app';
+import { getFirestore, FieldValue, Timestamp } from 'firebase-admin/firestore';
+import { getAuth } from 'firebase-admin/auth';
 import { readFileSync, existsSync } from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -17,13 +19,13 @@ if (!existsSync(keyPath)) {
 
 const serviceAccount = JSON.parse(readFileSync(keyPath, 'utf8'));
 
-if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-  });
-}
+const app =
+  getApps().length === 0
+    ? initializeApp({
+        credential: cert(serviceAccount),
+      })
+    : getApps()[0];
 
-export const db = admin.firestore();
-export const auth = admin.auth();
-export const FieldValue = admin.firestore.FieldValue;
-export const Timestamp = admin.firestore.Timestamp;
+export const db = getFirestore(app);
+export const auth = getAuth(app);
+export { FieldValue, Timestamp };
