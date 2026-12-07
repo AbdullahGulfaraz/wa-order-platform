@@ -32,7 +32,6 @@ export default function DeliveryMap({ orders = [] }) {
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-      {/* Map Frame */}
       <div
         className="overflow-hidden rounded-2xl border lg:col-span-2"
         style={{
@@ -42,7 +41,10 @@ export default function DeliveryMap({ orders = [] }) {
       >
         <div
           className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{
+            backgroundColor: 'var(--bg-elevated)',
+            borderColor: 'var(--border-subtle)',
+          }}
         >
           <div className="flex items-center gap-2 text-sm font-semibold">
             <Navigation className="h-4 w-4 text-emerald-500" />
@@ -54,7 +56,10 @@ export default function DeliveryMap({ orders = [] }) {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold text-emerald-500 transition hover:bg-emerald-500/10"
-            style={{ borderColor: 'var(--border-subtle)' }}
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-subtle)',
+            }}
           >
             <span>Open in Google Maps</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -72,7 +77,6 @@ export default function DeliveryMap({ orders = [] }) {
         </div>
       </div>
 
-      {/* Delivery Points List */}
       <div
         className="flex flex-col rounded-2xl border p-4"
         style={{

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, RefreshCw, Phone, ShoppingBag } from 'lucide-react';
+import { Search, RefreshCw, Phone, ShoppingBag, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useDebounce } from '../hooks/useDebounce';
 import { useCachedApi } from '../hooks/useCachedApi';
@@ -32,7 +32,21 @@ export default function CustomersPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-bold sm:text-2xl">{t.customers.title}</h2>
+        <div className="flex items-center gap-2.5">
+          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+            {t.customers.title}
+          </h2>
+          <span
+            className="rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {filteredCustomers.length}
+          </span>
+        </div>
 
         <div className="flex items-center gap-2">
           <div className="relative w-64 sm:w-72">
@@ -42,12 +56,23 @@ export default function CustomersPage() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search phone or name..."
-              className="w-full rounded-xl border py-2 ps-9 pe-3.5 text-sm outline-none focus:border-emerald-500"
+              className="w-full rounded-xl border py-2 ps-9 pe-8 text-sm outline-none focus:border-emerald-500"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-subtle)',
               }}
             />
+            {searchInput && (
+              <button
+                type="button"
+                onClick={() => setSearchInput('')}
+                aria-label="Clear search"
+                className="absolute top-2.5 end-2.5 rounded-md p-0.5 hover:bg-emerald-500/10"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
 
           <button
@@ -60,7 +85,9 @@ export default function CustomersPage() {
               borderColor: 'var(--border-subtle)',
             }}
           >
-            <RefreshCw className={`h-4 w-4 text-emerald-500 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw
+              className={`h-4 w-4 text-emerald-500 ${loading ? 'animate-spin' : ''}`}
+            />
           </button>
         </div>
       </div>
@@ -98,13 +125,21 @@ export default function CustomersPage() {
           <tbody>
             {loading && filteredCustomers.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
+                <td
+                  colSpan={5}
+                  className="px-4 py-8 text-center text-xs"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
                   Loading customers...
                 </td>
               </tr>
             ) : filteredCustomers.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
+                <td
+                  colSpan={5}
+                  className="px-4 py-8 text-center text-xs"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
                   {t.customers.noCustomers}
                 </td>
               </tr>
@@ -117,7 +152,10 @@ export default function CustomersPage() {
                 >
                   <td className="px-4 py-3 font-medium">{customer.name}</td>
                   <td className="px-4 py-3">
-                    <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
+                    <span
+                      className="inline-flex items-center gap-1.5"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
                       <Phone className="h-3.5 w-3.5 text-emerald-500" />
                       {customer.phone}
                     </span>

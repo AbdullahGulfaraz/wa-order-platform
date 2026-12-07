@@ -6,6 +6,7 @@ import {
   FileText,
   Eye,
   RefreshCw,
+  X,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useDebounce } from '../hooks/useDebounce';
@@ -59,9 +60,23 @@ export default function OrdersPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-5">
-      {/* Header & Action Buttons */}
+      {/* Header & Actions */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-bold sm:text-2xl">{t.orders.title}</h2>
+        <div className="flex items-center gap-2.5">
+          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+            {t.orders.title}
+          </h2>
+          <span
+            className="rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {orderList.length}
+          </span>
+        </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -112,7 +127,9 @@ export default function OrdersPage() {
               borderColor: 'var(--border-subtle)',
             }}
           >
-            <RefreshCw className={`h-4 w-4 text-emerald-500 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw
+              className={`h-4 w-4 text-emerald-500 ${loading ? 'animate-spin' : ''}`}
+            />
           </button>
         </div>
       </div>
@@ -128,9 +145,7 @@ export default function OrdersPage() {
                 type="button"
                 onClick={() => setActiveStatus(tab)}
                 className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                  active
-                    ? 'text-white shadow-xs'
-                    : 'border hover:border-emerald-500/50'
+                  active ? 'text-white shadow-xs' : 'border hover:border-emerald-500/50'
                 }`}
                 style={
                   active
@@ -155,12 +170,23 @@ export default function OrdersPage() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder={t.orders.searchPlaceholder}
-            className="w-full rounded-xl border py-2 ps-9 pe-3.5 text-sm outline-none focus:border-emerald-500"
+            className="w-full rounded-xl border py-2 ps-9 pe-8 text-sm outline-none focus:border-emerald-500"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
             }}
           />
+          {searchInput && (
+            <button
+              type="button"
+              onClick={() => setSearchInput('')}
+              aria-label="Clear search"
+              className="absolute top-2.5 end-2.5 rounded-md p-0.5 hover:bg-emerald-500/10"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -200,13 +226,21 @@ export default function OrdersPage() {
           <tbody>
             {loading && orderList.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
+                <td
+                  colSpan={7}
+                  className="px-4 py-8 text-center text-xs"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
                   Loading orders...
                 </td>
               </tr>
             ) : orderList.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
+                <td
+                  colSpan={7}
+                  className="px-4 py-8 text-center text-xs"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
                   {t.orders.noOrders}
                 </td>
               </tr>

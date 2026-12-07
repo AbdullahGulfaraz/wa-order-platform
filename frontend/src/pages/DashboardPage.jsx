@@ -15,26 +15,36 @@ export default function DashboardPage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl">
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <h2 className="text-xl font-bold sm:text-2xl">{t.dashboard.title}</h2>
+    <div className="mx-auto max-w-6xl space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+            {t.dashboard.title}
+          </h2>
+          <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {t.botRunning}
+          </p>
+        </div>
+
         <button
           type="button"
           onClick={refresh}
           disabled={loading}
-          className="flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition hover:border-emerald-500 disabled:opacity-60"
+          className="flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition hover:border-emerald-500 disabled:opacity-60"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <RefreshCw className={`h-3.5 w-3.5 text-emerald-500 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw
+            className={`h-3.5 w-3.5 text-emerald-500 ${loading ? 'animate-spin' : ''}`}
+          />
           <span>{loading ? '...' : 'Refresh'}</span>
         </button>
       </div>
 
       {error && (
-        <div className="mb-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-400">
+        <div className="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-400">
           {error}
         </div>
       )}
